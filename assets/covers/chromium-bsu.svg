@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d61f3c"/><stop offset="1" stop-color="#160912"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1"/></pattern></defs>
+<rect width="640" height="360" fill="url(#bg)"/><rect width="640" height="360" fill="url(#grid)"/>
+<circle cx="535" cy="93" r="126" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/><circle cx="535" cy="93" r="88" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="22"/>
+<path d="M0 285 L640 185 L640 360 L0 360Z" fill="#000" opacity=".22"/>
+<text x="34" y="48" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4" fill="#fff" opacity=".8">PORTMASTER RU ARCHIVE</text>
+<text x="34" y="164" font-family="Arial,sans-serif" font-size="46" font-weight="900" fill="#fff"><tspan x="34" dy="0">Chromium BSU</tspan></text>
+<text x="34" y="318" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#fff" opacity=".82">ACTION / SHOOTER</text>
+<text x="594" y="318" text-anchor="end" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#fff" opacity=".85">CB</text>
+</svg>
