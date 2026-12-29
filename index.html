@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Catálogo navegable de ports de PortMaster RU ARCHIVE: miniaturas, tamaños y accesos a los archivos en Telegram.">
+  <title>PortMaster RU — Biblioteca de ports</title>
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/games.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="PortMaster RU inicio">
+        <span class="brand-mark">PM</span>
+        <span class="brand-copy"><strong>PORTMASTER <em>RU</em></strong><small>ARCHIVE LIBRARY</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="channel-link" href="https://t.me/s/PortMasterRU_ARCHIVE" target="_blank" rel="noopener noreferrer">Canal de Telegram <span aria-hidden="true">↗</span></a>
+        <button id="installBtn" class="install-btn" hidden>Instalar en Windows</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> BIBLIOTECA PERSONAL · WINDOWS / GITHUB PAGES</div>
+          <h1>Tu colección de <span>ports</span>,<br>en un solo lugar.</h1>
+          <p>Buscá juegos, filtrá por género y abrí el archivo exacto en Telegram. También incluye los títulos propuestos en los packs de prueba.</p>
+          <div class="hero-note"><span class="note-icon">i</span> Los enlaces abren la publicación de Telegram. Desde allí podés descargar el ZIP, 7Z o RAR.</div>
+        </div>
+        <div class="hero-stats" aria-label="Estadísticas del catálogo">
+          <div class="stat-card stat-primary"><span class="stat-label">TÍTULOS</span><strong id="statTitles">—</strong><small>fichas en catálogo</small></div>
+          <div class="stat-card"><span class="stat-label">ARCHIVOS</span><strong id="statFiles">—</strong><small>ZIP · 7Z · RAR</small></div>
+          <div class="stat-card"><span class="stat-label">MINIATURAS</span><strong id="statImages">—</strong><small>PNG originales enlazados</small></div>
+          <div class="stat-card"><span class="stat-label">CANDIDATOS</span><strong id="statCandidates">—</strong><small>packs sin archivo individual</small></div>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalogTitle">
+        <div class="section-heading">
+          <div><div class="eyebrow">EXPLORAR BIBLIOTECA</div><h2 id="catalogTitle">Catálogo de juegos</h2></div>
+          <div class="result-count"><strong id="resultCount">—</strong><span>resultados</span></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="searchbox" for="searchInput"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar juego, archivo o palabra clave…" autocomplete="off"><kbd>CTRL K</kbd></label>
+          <label class="select-wrap"><span>GÉNERO</span><select id="categoryFilter"><option value="all">Todos los géneros</option></select></label>
+          <label class="select-wrap"><span>ESTADO</span><select id="statusFilter"><option value="all">Todos</option><option value="download">Con descarga</option><option value="candidate">Solo candidatos</option><option value="both">Con descarga + candidato</option></select></label>
+          <label class="select-wrap sort-select"><span>ORDENAR</span><select id="sortSelect"><option value="az">Nombre A–Z</option><option value="za">Nombre Z–A</option><option value="size-desc">Mayor tamaño</option><option value="size-asc">Menor tamaño</option></select></label>
+          <button id="clearFilters" class="clear-btn" type="button">Limpiar</button>
+        </div>
+
+        <div class="quick-filters" role="group" aria-label="Filtros rápidos">
+          <button class="quick-chip active" data-quick="all" type="button">Todos <span id="countAll">—</span></button>
+          <button class="quick-chip" data-quick="download" type="button">Disponibles en Telegram <span id="countDownload">—</span></button>
+          <button class="quick-chip" data-quick="candidate" type="button">Packs / candidatos <span id="countCandidate">—</span></button>
+          <span class="quick-spacer"></span>
+          <span class="sort-hint">Las fichas sin archivo individual enlazan a la referencia del pack.</span>
+        </div>
+
+        <div id="gameGrid" class="game-grid" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden><div class="empty-symbol">⌕</div><h3>No encontramos ese juego</h3><p>Probá con otro nombre o quitá alguno de los filtros.</p><button id="emptyClear" type="button">Ver todo el catálogo</button></div>
+        <div class="catalog-footer"><span id="footerSource">Fuente: PortMaster RU (ARCHIVE)</span><span>Miniaturas de catálogo · originales enlazados cuando están disponibles</span></div>
+      </section>
+
+      <section class="about-strip">
+        <div class="about-icon">!</div><div><strong>Compatibilidad no verificada automáticamente</strong><p>El listado refleja archivos y referencias publicadas en el canal. No significa que todos funcionen en RG35XX H / H700 o en Windows. Revisá las notas de cada ficha antes de instalar en la consola.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>PORTMASTER RU ARCHIVE CATALOG</span><span>Proyecto estático · sin base de datos ni servidor</span></footer>
+  </div>
+
+  <dialog id="gameDialog" class="game-dialog">
+    <div class="dialog-head"><span class="dialog-kicker">FICHA DEL PORT</span><button id="closeDialog" class="close-btn" type="button" aria-label="Cerrar">✕</button></div>
+    <div id="dialogContent"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
